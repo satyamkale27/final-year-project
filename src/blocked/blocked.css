@@ -1,0 +1,567 @@
+/* ShieldGuard — Blocked Page Styles */
+
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: rgba(30, 41, 59, 0.9);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #3b82f6;
+  --danger: #ef4444;
+  --danger-dark: #991b1b;
+  --warning: #f59e0b;
+  --success: #22c55e;
+  --border: rgba(255, 255, 255, 0.06);
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto,
+    sans-serif;
+  overflow-x: hidden;
+}
+
+.blocked-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== Background Effects ===== */
+.bg-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+      ellipse at top center,
+      rgba(239, 68, 68, 0.12) 0%,
+      rgba(15, 23, 42, 0) 60%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(153, 27, 27, 0.08) 0%,
+      rgba(15, 23, 42, 0) 50%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 600px;
+  width: 100%;
+  padding: 60px 24px 40px;
+  flex: 1;
+}
+
+/* ===== Shield Icon ===== */
+.shield-icon-container {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.shield-icon {
+  filter: drop-shadow(0 8px 24px rgba(239, 68, 68, 0.4));
+  animation: shield-float 3s ease-in-out infinite;
+}
+
+@keyframes shield-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.shield-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.1);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* ===== Headings ===== */
+.blocked-heading {
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.blocked-subheading {
+  font-size: 15px;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 480px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* ===== Blocked URL ===== */
+.blocked-url-container {
+  width: 100%;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+
+.blocked-url-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--danger);
+  margin-bottom: 6px;
+}
+
+.blocked-url {
+  font-size: 13px;
+  color: var(--text-secondary);
+  word-break: break-all;
+  font-family: "SF Mono", "Fira Code", monospace;
+  line-height: 1.5;
+}
+
+/* ===== Threat Card ===== */
+.threat-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(12px);
+}
+
+.threat-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.threat-card-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.threat-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.threat-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.threat-info-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.threat-info-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.threat-type-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+  width: fit-content;
+  font-size: 13px;
+}
+
+.threat-type-badge.phishing {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+}
+.threat-type-badge.malware {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+.threat-type-badge.scam {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning);
+}
+.threat-type-badge.cryptominer {
+  background: rgba(6, 182, 212, 0.15);
+  color: #06b6d4;
+}
+
+/* Risk Score Bar */
+.risk-score-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.risk-score-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--warning), var(--danger));
+  transition: width 1s ease;
+}
+
+.risk-score-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+/* Reasons */
+.threat-reasons {
+  margin-bottom: 16px;
+}
+
+.reasons-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.reasons-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reasons-list li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.reasons-list li::before {
+  content: "⚠";
+  position: absolute;
+  left: 0;
+  font-size: 12px;
+}
+
+/* Domain Info */
+.domain-info {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.domain-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.domain-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.domain-detail-item .label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.domain-detail-item .value {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ===== Action Buttons ===== */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.btn-safe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--success), #16a34a);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+}
+
+.btn-safe:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(34, 197, 94, 0.4);
+}
+
+.btn-proceed {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 8px 16px;
+  transition: color 0.15s;
+}
+
+.btn-proceed:hover {
+  color: var(--text-secondary);
+}
+
+/* ===== Confirmation Dialog ===== */
+.confirm-dialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.confirm-card {
+  position: relative;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  animation: dialogIn 0.2s ease;
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.confirm-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.confirm-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.confirm-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-cancel {
+  padding: 10px 24px;
+  background: var(--bg-tertiary, #334155);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-cancel:hover {
+  background: #475569;
+}
+
+.btn-understand {
+  padding: 10px 24px;
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-understand:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+/* ===== False Positive ===== */
+.false-positive {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.false-positive a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.false-positive a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Footer ===== */
+.blocked-footer {
+  position: relative;
+  z-index: 1;
+  padding: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.blocked-footer strong {
+  color: var(--accent);
+}
+
+/* ===== Animations ===== */
+.main-content > * {
+  animation: fadeUp 0.5s ease both;
+}
+
+.main-content > *:nth-child(1) {
+  animation-delay: 0s;
+}
+.main-content > *:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.main-content > *:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.main-content > *:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.main-content > *:nth-child(5) {
+  animation-delay: 0.2s;
+}
+.main-content > *:nth-child(6) {
+  animation-delay: 0.25s;
+}
+.main-content > *:nth-child(7) {
+  animation-delay: 0.3s;
+}
+.main-content > *:nth-child(8) {
+  animation-delay: 0.35s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

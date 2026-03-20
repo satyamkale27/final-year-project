@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Site Blocked — ShieldGuard</title>
+    <link rel="stylesheet" href="blocked.css" />
+  </head>
+  <body>
+    <div class="blocked-container">
+      <!-- Background effects -->
+      <div class="bg-gradient"></div>
+      <div class="bg-grid"></div>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Shield Icon -->
+        <div class="shield-icon-container">
+          <svg class="shield-icon" viewBox="0 0 80 80" width="90" height="90">
+            <defs>
+              <linearGradient
+                id="blockedShieldGrad"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" style="stop-color: #ef4444" />
+                <stop offset="100%" style="stop-color: #991b1b" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M40 4 L72 16 V38C72 58 58 72 40 76C22 72 8 58 8 38V16L40 4Z"
+              fill="url(#blockedShieldGrad)"
+              opacity="0.9"
+            />
+            <line
+              x1="28"
+              y1="28"
+              x2="52"
+              y2="52"
+              stroke="white"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <line
+              x1="52"
+              y1="28"
+              x2="28"
+              y2="52"
+              stroke="white"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div class="shield-pulse"></div>
+        </div>
+
+        <!-- Heading -->
+        <h1 class="blocked-heading">⚠️ This Site Has Been Blocked</h1>
+        <p class="blocked-subheading">
+          ShieldGuard detected this website as dangerous and blocked it to
+          protect you.
+        </p>
+
+        <!-- Blocked URL -->
+        <div class="blocked-url-container">
+          <div class="blocked-url-label">Blocked URL</div>
+          <div class="blocked-url" id="blocked-url">Loading...</div>
+        </div>
+
+        <!-- Threat Details Card -->
+        <div class="threat-card">
+          <div class="threat-card-header">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#EF4444"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <h2 class="threat-card-title">Threat Details</h2>
+          </div>
+
+          <div class="threat-info-grid">
+            <div class="threat-info-item">
+              <span class="threat-info-label">Threat Type</span>
+              <span class="threat-info-value threat-type-badge" id="threat-type"
+                >Unknown</span
+              >
+            </div>
+            <div class="threat-info-item">
+              <span class="threat-info-label">Risk Score</span>
+              <div class="risk-score-bar">
+                <div
+                  class="risk-score-fill"
+                  id="risk-score-fill"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <span class="risk-score-text" id="risk-score-text">0/100</span>
+            </div>
+          </div>
+
+          <div class="threat-reasons">
+            <h3 class="reasons-title">Why was this blocked?</h3>
+            <ul class="reasons-list" id="reasons-list">
+              <li>Loading threat information...</li>
+            </ul>
+          </div>
+
+          <div class="domain-info" id="domain-info">
+            <h3 class="reasons-title">Domain Information</h3>
+            <div class="domain-details" id="domain-details"></div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="btn-safe" id="btn-go-back">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            Go Back to Safety
+          </button>
+          <button class="btn-proceed" id="btn-proceed">
+            Proceed Anyway (Not Recommended)
+          </button>
+        </div>
+
+        <!-- Second Confirmation Dialog (hidden by default) -->
+        <div class="confirm-dialog" id="confirm-dialog" style="display: none">
+          <div class="confirm-overlay" id="confirm-overlay"></div>
+          <div class="confirm-card">
+            <div class="confirm-icon">⚠️</div>
+            <h3 class="confirm-title">Are you sure?</h3>
+            <p class="confirm-text">
+              This site may steal your personal data, install malware, or
+              compromise your device. Proceeding is at your own risk.
+            </p>
+            <div class="confirm-actions">
+              <button class="btn-cancel" id="btn-cancel">Cancel</button>
+              <button class="btn-understand" id="btn-understand">
+                I understand the risk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- False Positive -->
+        <div class="false-positive">
+          <p>
+            Think this is a mistake?
+            <a href="#" id="link-report-fp">Report false positive</a>
+          </p>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="blocked-footer">
+        <span>Protected by <strong>ShieldGuard</strong> v1.0</span>
+      </footer>
+    </div>
+
+    <script src="blocked.js"></script>
+  </body>
+</html>

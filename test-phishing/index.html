@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShieldGuard — Phishing Test Pages</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 28px;
+        margin-bottom: 8px;
+        color: #3b82f6;
+      }
+      .subtitle {
+        color: #94a3b8;
+        margin-bottom: 32px;
+      }
+      .warning-box {
+        background: #7c2d1240;
+        border: 1px solid #ef4444;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 32px;
+      }
+      .warning-box strong {
+        color: #ef4444;
+      }
+      .test-card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 16px;
+        transition: border-color 0.2s;
+      }
+      .test-card:hover {
+        border-color: #3b82f6;
+      }
+      .test-card h3 {
+        font-size: 18px;
+        margin-bottom: 6px;
+      }
+      .test-card p {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+      .test-card a {
+        display: inline-block;
+        background: #3b82f6;
+        color: white;
+        text-decoration: none;
+        padding: 8px 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .test-card a:hover {
+        background: #2563eb;
+      }
+      .tags {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-weight: 600;
+      }
+      .tag-block {
+        background: #ef444430;
+        color: #ef4444;
+      }
+      .tag-warn {
+        background: #f59e0b30;
+        color: #f59e0b;
+      }
+      .tag-content {
+        background: #8b5cf630;
+        color: #a78bfa;
+      }
+      .tag-domain {
+        background: #3b82f630;
+        color: #60a5fa;
+      }
+      .expected {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 8px;
+      }
+      code {
+        background: #334155;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🛡️ ShieldGuard Test Suite</h1>
+      <p class="subtitle">
+        Test pages to verify phishing &amp; malware detection. Serve with:
+        <code>python3 -m http.server 8888</code>
+      </p>
+
+      <div class="warning-box">
+        <strong>⚠️ These are FAKE phishing pages for testing only.</strong> They
+        don't submit data anywhere. Start the server from the
+        <code>test-phishing/</code> folder, then visit each link.
+      </div>
+
+      <!-- Test 1 -->
+      <div class="test-card">
+        <div class="tags">
+          <span class="tag tag-block">SHOULD BLOCK</span>
+          <span class="tag tag-content">Brand Impersonation</span>
+          <span class="tag tag-content">Password Field</span>
+        </div>
+        <h3>1. Fake PayPal Login</h3>
+        <p>
+          Mimics PayPal's login page with brand name in title, sign-in form, and
+          urgency language. Domain is not paypal.com.
+        </p>
+        <a href="/fake-paypal.html">Open Test →</a>
+        <div class="expected">
+          Expected: <strong>Warning banner or Block</strong> —
+          brand_in_title_mismatch + brand_impersonation + password_field +
+          urgency_language
+        </div>
+      </div>
+
+      <!-- Test 2 -->
+      <div class="test-card">
+        <div class="tags">
+          <span class="tag tag-warn">SHOULD WARN</span>
+          <span class="tag tag-content">Card Fields</span>
+          <span class="tag tag-content">External Form</span>
+        </div>
+        <h3>2. Fake Payment Page</h3>
+        <p>
+          A fake checkout page asking for credit card details. Form submits to
+          an external domain. Not a known payment site.
+        </p>
+        <a href="/fake-payment.html">Open Test →</a>
+        <div class="expected">
+          Expected: <strong>Warning or Block</strong> — card_fields_suspicious +
+          form_external_action
+        </div>
+      </div>
+
+      <!-- Test 3 -->
+      <div class="test-card">
+        <div class="tags">
+          <span class="tag tag-warn">SHOULD WARN</span>
+          <span class="tag tag-content">Urgency Language</span>
+          <span class="tag tag-content">Broken Navigation</span>
+        </div>
+        <h3>3. Scare Tactics Page</h3>
+        <p>
+          Uses aggressive urgency language, broken links, and tries to get you
+          to click a "verify" button.
+        </p>
+        <a href="/scare-tactics.html">Open Test →</a>
+        <div class="expected">
+          Expected: <strong>Warning or Toast</strong> — urgency_language +
+          broken_navigation + password_field
+        </div>
+      </div>
+
+      <!-- Test 4 -->
+      <div class="test-card">
+        <div class="tags">
+          <span class="tag tag-block">SHOULD BLOCK</span>
+          <span class="tag tag-content">Brand Impersonation</span>
+          <span class="tag tag-content">Hidden Fields</span>
+        </div>
+        <h3>4. Fake Google Sign-In</h3>
+        <p>
+          Mimics Google's login page with brand impersonation, hidden sensitive
+          fields, and form posting to IP address.
+        </p>
+        <a href="/fake-google.html">Open Test →</a>
+        <div class="expected">
+          Expected: <strong>Block</strong> — brand_in_title_mismatch +
+          brand_impersonation + form_ip_action + hidden_sensitive_field
+        </div>
+      </div>
+
+      <!-- Test 5 -->
+      <div class="test-card">
+        <div class="tags">
+          <span class="tag tag-warn">SHOULD WARN</span>
+          <span class="tag tag-domain">HTTP</span>
+          <span class="tag tag-content">Password Field</span>
+        </div>
+        <h3>5. HTTP Login Page (Insecure)</h3>
+        <p>
+          A login page served over plain HTTP. Password input on an unencrypted
+          connection.
+        </p>
+        <a href="/http-login.html">Open Test →</a>
+        <div class="expected">
+          Expected: <strong>Warning</strong> — insecure_http (domain) +
+          password_field + insecure_form_http (content). Total ~65 on medium.
+        </div>
+      </div>
+
+      <!-- Test 6 -->
+      <div class="test-card">
+        <div class="tags">
+          <span class="tag tag-block">SHOULD BLOCK</span>
+          <span class="tag tag-content">Obfuscated Form</span>
+          <span class="tag tag-content">Right-Click Disabled</span>
+        </div>
+        <h3>6. Obfuscated Phishing</h3>
+        <p>
+          Form uses javascript: URI action, right-click disabled, hidden
+          sensitive fields, crypto miner script tag.
+        </p>
+        <a href="/obfuscated.html">Open Test →</a>
+        <div class="expected">
+          Expected: <strong>Block</strong> — form_obfuscated_action +
+          hidden_sensitive_field + right_click_disabled + crypto_miner
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "shieldguard",
+  "version": "1.0.0",
+  "description": "Advanced security Chrome extension",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Load the extension folder directly in Chrome at chrome://extensions with Developer Mode ON'"
+  }
+}

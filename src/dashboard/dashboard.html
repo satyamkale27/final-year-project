@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShieldGuard Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <!-- ===== SIDEBAR ===== -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <svg class="sidebar-logo" viewBox="0 0 32 32" width="28" height="28">
+            <defs>
+              <linearGradient
+                id="sidebarGrad"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" style="stop-color: #3b82f6" />
+                <stop offset="100%" style="stop-color: #1d4ed8" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M16 2 L28 7 V15C28 22.5 22.5 28.5 16 30C9.5 28.5 4 22.5 4 15V7L16 2Z"
+              fill="url(#sidebarGrad)"
+            />
+            <path
+              d="M12 16L15 19L21 13"
+              stroke="white"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </svg>
+          <div class="sidebar-brand">
+            <span class="sidebar-name">ShieldGuard</span>
+            <span class="sidebar-version">v1.0.0</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#dashboard" class="nav-item active" data-page="dashboard">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+            Dashboard
+          </a>
+          <a href="#history" class="nav-item" data-page="history">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            Scan History
+          </a>
+          <a href="#blocked" class="nav-item" data-page="blocked">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            </svg>
+            Blocked Sites
+          </a>
+          <a href="#whitelist" class="nav-item" data-page="whitelist">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            Whitelist
+          </a>
+          <a href="#blacklist" class="nav-item" data-page="blacklist">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="15" y1="9" x2="9" y2="15" />
+              <line x1="9" y1="9" x2="15" y2="15" />
+            </svg>
+            Blacklist
+          </a>
+          <a href="#settings" class="nav-item" data-page="settings">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"
+              />
+            </svg>
+            Settings
+          </a>
+          <a href="#about" class="nav-item" data-page="about">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            About
+          </a>
+        </nav>
+      </aside>
+
+      <!-- ===== MAIN CONTENT ===== -->
+      <main class="main-area" id="main-area">
+        <!-- ====== DASHBOARD PAGE ====== -->
+        <div class="page" id="page-dashboard">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Dashboard</h1>
+              <p class="page-subtitle">Your security overview at a glance</p>
+            </div>
+            <div class="welcome-shield">🛡️</div>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card-icon blue">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div class="stat-card-data">
+                <div class="stat-card-value" id="dash-scanned-total">0</div>
+                <div class="stat-card-label">Sites Scanned</div>
+                <div class="stat-card-sub">
+                  Today: <span id="dash-scanned-today">0</span>
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon red">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div class="stat-card-data">
+                <div class="stat-card-value" id="dash-threats-total">0</div>
+                <div class="stat-card-label">Threats Blocked</div>
+                <div class="stat-card-sub">
+                  Today: <span id="dash-threats-today">0</span>
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon amber">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </div>
+              <div class="stat-card-data">
+                <div class="stat-card-value" id="dash-downloads-total">0</div>
+                <div class="stat-card-label">Downloads Blocked</div>
+                <div class="stat-card-sub">
+                  Today: <span id="dash-downloads-today">0</span>
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon green">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </div>
+              <div class="stat-card-data">
+                <div class="stat-card-value" id="dash-uptime">--</div>
+                <div class="stat-card-label">Protection Uptime</div>
+                <div class="stat-card-sub">Always active</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h3 class="chart-title">Threats Blocked Over Time</h3>
+              <div class="chart-period-tabs">
+                <button class="period-tab active" data-period="7">
+                  7 Days
+                </button>
+                <button class="period-tab" data-period="30">30 Days</button>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="chart-threats-line"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3 class="chart-title">Threat Types Distribution</h3>
+              <div class="chart-wrapper">
+                <canvas id="chart-threats-pie"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="activity-card">
+            <h3 class="chart-title">Recent Activity</h3>
+            <div class="activity-list" id="activity-list">
+              <div class="activity-empty">Loading activity...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== SCAN HISTORY PAGE ====== -->
+        <div class="page hidden" id="page-history">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Scan History</h1>
+              <p class="page-subtitle">
+                Complete record of all scanned websites
+              </p>
+            </div>
+          </div>
+          <div class="table-controls">
+            <input
+              type="text"
+              class="search-input"
+              id="history-search"
+              placeholder="Search URLs..."
+            />
+            <select class="filter-select" id="history-filter-type">
+              <option value="all">All Types</option>
+              <option value="safe">Safe</option>
+              <option value="phishing">Phishing</option>
+              <option value="malware">Malware</option>
+              <option value="scam">Scam</option>
+              <option value="cryptominer">Crypto Miner</option>
+              <option value="suspicious">Suspicious</option>
+            </select>
+            <select class="filter-select" id="history-filter-action">
+              <option value="all">All Actions</option>
+              <option value="allowed">Allowed</option>
+              <option value="warned">Warned</option>
+              <option value="blocked">Blocked</option>
+            </select>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date/Time</th>
+                  <th>URL</th>
+                  <th>Score</th>
+                  <th>Type</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="history-pagination"></div>
+        </div>
+
+        <!-- ====== BLOCKED SITES PAGE ====== -->
+        <div class="page hidden" id="page-blocked">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Blocked Sites</h1>
+              <p class="page-subtitle">
+                Sites that were blocked for your protection
+              </p>
+            </div>
+            <button class="btn-outline btn-danger" id="btn-clear-blocked">
+              Clear All
+            </button>
+          </div>
+          <div class="list-container" id="blocked-list"></div>
+        </div>
+
+        <!-- ====== WHITELIST PAGE ====== -->
+        <div class="page hidden" id="page-whitelist">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Whitelist</h1>
+              <p class="page-subtitle">Domains you've marked as trusted</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn-outline" id="btn-import-whitelist">
+                Import
+              </button>
+              <button class="btn-outline" id="btn-export-whitelist">
+                Export
+              </button>
+            </div>
+          </div>
+          <div class="add-domain-bar">
+            <input
+              type="text"
+              class="domain-input"
+              id="whitelist-input"
+              placeholder="Enter domain (e.g., example.com)"
+            />
+            <button class="btn-primary" id="btn-add-whitelist">
+              Add Domain
+            </button>
+          </div>
+          <div class="list-container" id="whitelist-list"></div>
+        </div>
+
+        <!-- ====== BLACKLIST PAGE ====== -->
+        <div class="page hidden" id="page-blacklist">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Custom Blacklist</h1>
+              <p class="page-subtitle">Domains you want to always block</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn-outline" id="btn-import-blacklist">
+                Import
+              </button>
+              <button class="btn-outline" id="btn-export-blacklist">
+                Export
+              </button>
+            </div>
+          </div>
+          <div class="add-domain-bar">
+            <input
+              type="text"
+              class="domain-input"
+              id="blacklist-input"
+              placeholder="Enter domain (e.g., malicious.com)"
+            />
+            <button class="btn-primary btn-danger-fill" id="btn-add-blacklist">
+              Add Domain
+            </button>
+          </div>
+          <div class="list-container" id="blacklist-list"></div>
+        </div>
+
+        <!-- ====== SETTINGS PAGE ====== -->
+        <div class="page hidden" id="page-settings">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="page-subtitle">Customize your protection preferences</p>
+            </div>
+          </div>
+
+          <!-- Protection Level -->
+          <div class="settings-card">
+            <h3 class="settings-card-title">Protection Level</h3>
+            <div class="protection-slider-container">
+              <input
+                type="range"
+                min="0"
+                max="3"
+                step="1"
+                value="1"
+                class="protection-slider"
+                id="protection-slider"
+              />
+              <div class="slider-labels">
+                <span class="slider-label" data-value="0">Low</span>
+                <span class="slider-label active" data-value="1">Medium</span>
+                <span class="slider-label" data-value="2">High</span>
+                <span class="slider-label" data-value="3">Paranoid</span>
+              </div>
+              <p class="slider-description" id="slider-description">
+                Blocks malware + phishing attempts. Recommended for most users.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature Toggles -->
+          <div class="settings-card">
+            <h3 class="settings-card-title">Detection Features</h3>
+            <div class="settings-toggles">
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-url-checking" checked /><span
+                  class="stoggle"
+                ></span
+                ><span>URL Checking</span></label
+              >
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-phishing" checked /><span
+                  class="stoggle"
+                ></span
+                ><span>Phishing Detection</span></label
+              >
+              <label class="settings-toggle"
+                ><input
+                  type="checkbox"
+                  id="set-download-blocking"
+                  checked
+                /><span class="stoggle"></span
+                ><span>Auto-Download Blocking</span></label
+              >
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-crypto-mining" checked /><span
+                  class="stoggle"
+                ></span
+                ><span>Crypto Miner Blocking</span></label
+              >
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-script-analysis" checked /><span
+                  class="stoggle"
+                ></span
+                ><span>Script Analysis</span></label
+              >
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-ssl-checking" checked /><span
+                  class="stoggle"
+                ></span
+                ><span>SSL Checking</span></label
+              >
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-warning-banners" checked /><span
+                  class="stoggle"
+                ></span
+                ><span>Show Warning Banners</span></label
+              >
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-notifications" checked /><span
+                  class="stoggle"
+                ></span
+                ><span>Show Notifications</span></label
+              >
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-sound" /><span
+                  class="stoggle"
+                ></span
+                ><span>Play Sound on Block</span></label
+              >
+            </div>
+          </div>
+
+          <!-- Notification Settings -->
+          <div class="settings-card">
+            <h3 class="settings-card-title">Notifications</h3>
+            <div class="settings-toggles">
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-desktop-notif" checked /><span
+                  class="stoggle"
+                ></span
+                ><span>Desktop Notifications</span></label
+              >
+              <label class="settings-toggle"
+                ><input type="checkbox" id="set-notif-sound" /><span
+                  class="stoggle"
+                ></span
+                ><span>Notification Sound</span></label
+              >
+            </div>
+          </div>
+
+          <!-- Data Management -->
+          <div class="settings-card">
+            <h3 class="settings-card-title">Data Management</h3>
+            <div class="settings-actions">
+              <button class="btn-outline" id="btn-clear-history">
+                Clear Scan History
+              </button>
+              <button class="btn-outline btn-danger" id="btn-clear-all-data">
+                Clear All Data
+              </button>
+              <button class="btn-outline" id="btn-export-data">
+                Export Data as JSON
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== ABOUT PAGE ====== -->
+        <div class="page hidden" id="page-about">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">About ShieldGuard</h1>
+              <p class="page-subtitle">
+                Your intelligent web protection companion
+              </p>
+            </div>
+          </div>
+          <div class="about-content">
+            <div class="about-logo-big">
+              <svg viewBox="0 0 80 80" width="80" height="80">
+                <defs>
+                  <linearGradient
+                    id="aboutGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" style="stop-color: #3b82f6" />
+                    <stop offset="100%" style="stop-color: #1d4ed8" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M40 4 L72 16 V38C72 58 58 72 40 76C22 72 8 58 8 38V16L40 4Z"
+                  fill="url(#aboutGrad)"
+                />
+                <path
+                  d="M28 40L36 48L54 30"
+                  stroke="white"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+              </svg>
+            </div>
+            <h2 class="about-name">ShieldGuard</h2>
+            <p class="about-version-text">Version 1.0.0</p>
+            <p class="about-desc">
+              ShieldGuard is an advanced Chrome extension that protects you from
+              phishing, malware, scam websites, and cryptocurrency miners using
+              intelligent multi-layered detection. It uses domain reputation
+              analysis, content heuristics, brand impersonation detection, and
+              weighted risk scoring to keep you safe — while ensuring legitimate
+              websites are never falsely flagged.
+            </p>
+            <div class="about-features">
+              <div class="about-feature">
+                <span>🛡️</span>
+                <div>
+                  <strong>Multi-Layer Detection</strong>
+                  <p>
+                    Domain analysis, content scanning, brand protection, and
+                    script monitoring.
+                  </p>
+                </div>
+              </div>
+              <div class="about-feature">
+                <span>✅</span>
+                <div>
+                  <strong>Smart False-Positive Prevention</strong>
+                  <p>
+                    12,000+ curated trusted domains. Legitimate sites are never
+                    flagged.
+                  </p>
+                </div>
+              </div>
+              <div class="about-feature">
+                <span>🔍</span>
+                <div>
+                  <strong>Typosquat Detection</strong>
+                  <p>
+                    Catches lookalike domains using Levenshtein distance and
+                    homoglyph analysis.
+                  </p>
+                </div>
+              </div>
+              <div class="about-feature">
+                <span>⚡</span>
+                <div>
+                  <strong>Zero Performance Impact</strong>
+                  <p>
+                    Trusted sites skip all analysis. Only suspicious domains
+                    trigger deep scans.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Chart.js from CDN (lightweight charts) -->
+    <script src="chart.min.js"></script>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>
